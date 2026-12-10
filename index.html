@@ -33,6 +33,26 @@
 <style id="wp-img-auto-sizes-contain-inline-css">
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+
+/* ClipViet mobile cards: clearer poster treatment and touch interaction */
+@media(max-width:760px){
+  .item-movie>a{min-height:100%;box-shadow:0 5px 16px rgba(0,0,0,.16);-webkit-tap-highlight-color:transparent}
+  .item-movie>a:active{transform:scale(.985);border-color:rgba(239,51,64,.7)}
+  .item-movie .image{isolation:isolate;border-radius:10px 10px 0 0}
+  .item-movie .movie-play{overflow:hidden;border-radius:10px 10px 0 0}
+  .item-movie .movie-play:before{content:"";position:absolute;inset:35% 0 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(5,8,14,.48))}
+  .item-movie .movie-play:after{content:"▶";position:absolute;z-index:2;left:50%;top:50%;display:grid;place-items:center;width:38px;height:38px;padding-left:3px;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(8,12,19,.58);color:#fff;font-size:13px;line-height:1;box-shadow:0 3px 15px rgba(0,0,0,.35);pointer-events:none}
+  .item-movie .label{max-width:calc(100% - 18px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(239,51,64,.14);border-color:rgba(255,102,112,.35);color:#ff9aa1}
+  .item-movie .title-movie{min-height:4.25em;margin-top:7px!important;margin-bottom:10px!important;font-weight:700!important;letter-spacing:-.12px}
+  .item-movie>a:focus-visible{outline:2px solid #ff6570;outline-offset:3px}
+}
+@media(max-width:380px){
+  .item-movie .movie-play:after{width:33px;height:33px;font-size:11px}
+  .item-movie .title-movie{min-height:4.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  .item-movie>a,.item-movie .movie-thumbnail{transition:none!important}
+}
 </style>
 <style id="wp-emoji-styles-inline-css">
 
