@@ -810,6 +810,67 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 
 
 
+
+<style>
+#cv-watch{display:none;max-width:980px;margin:18px auto 40px;padding:0 14px;box-sizing:border-box;color:#f4f6fa}
+#cv-watch .cv-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 13px;border:1px solid rgba(255,255,255,.15);border-radius:9px;background:#171d29;color:#fff;text-decoration:none;font-weight:600}
+#cv-watch .cv-player{position:relative;display:grid;place-items:center;min-height:220px;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:linear-gradient(145deg,#101722,#080b11)}
+#cv-watch .cv-player img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.24;filter:blur(2px)}
+#cv-watch .cv-player-note{position:relative;z-index:1;max-width:480px;padding:22px;text-align:center}
+#cv-watch .cv-player-note strong{display:block;margin-bottom:9px;font-size:17px}
+#cv-watch .cv-player-note p{margin:0;color:#c1c8d4;font-size:14px;line-height:1.55}
+#cv-watch h1{margin:17px 0 10px;font-size:clamp(19px,4vw,26px);line-height:1.35}
+#cv-watch .cv-status{display:inline-block;margin:0;padding:6px 10px;border-radius:7px;background:rgba(239,51,64,.13);color:#ff9aa1;font-size:12px}
+@media(max-width:760px){#cv-watch{margin:12px auto 28px;padding:0 11px}#cv-watch .cv-player{border-radius:10px;min-height:190px}#cv-watch .cv-player-note{padding:15px}}
+</style>
+<section id="cv-watch" aria-live="polite">
+ <a class="cv-back" href="#" id="cv-back">← Quay lại danh sách</a>
+ <div class="cv-player" id="cv-player">
+  <div class="cv-player-note"><strong>Trình phát ClipViet</strong><p>Khung phát đã sẵn sàng. Video sẽ phát tại đây khi có nguồn MP4, HLS hoặc máy chủ phát được cấp quyền.</p></div>
+ </div>
+ <h1 id="cv-watch-title"></h1>
+ <p class="cv-status">Chưa có nguồn phát được cấp quyền</p>
+</section>
+<script>
+(function(){
+ const list=document.querySelector('.list-movies');
+ const watch=document.getElementById('cv-watch');
+ const main=document.querySelector('main');
+ const title=document.getElementById('cv-watch-title');
+ const player=document.getElementById('cv-player');
+ const back=document.getElementById('cv-back');
+ if(!list||!watch||!main)return;
+ function showCard(card,updateHash){
+  const link=card.querySelector('a[href]');
+  const heading=card.querySelector('.title-movie');
+  const image=card.querySelector('.movie-thumbnail');
+  if(!link||!heading)return;
+  const name=heading.textContent.trim();
+  const poster=image?(image.getAttribute('data-original')||image.currentSrc||image.src):'';
+  title.textContent=name;
+  player.replaceChildren();
+  if(poster){
+   const img=document.createElement('img');img.src=poster;img.alt='';img.loading='lazy';player.appendChild(img);
+  }
+  const note=document.createElement('div');note.className='cv-player-note';
+  const strong=document.createElement('strong');strong.textContent='Trình phát ClipViet';
+  const p=document.createElement('p');p.textContent='Khung phát đã sẵn sàng. Video sẽ phát tại đây khi có nguồn MP4, HLS hoặc máy chủ phát được cấp quyền.';
+  note.append(strong,p);player.appendChild(note);
+  main.hidden=true;watch.style.display='block';
+  if(updateHash)history.pushState({clipviet:true},'', '#watch');
+  window.scrollTo(0,0);
+ }
+ function showList(){watch.style.display='none';main.hidden=false;}
+ list.addEventListener('click',function(e){
+  const card=e.target.closest('.item-movie');
+  if(!card||!list.contains(card))return;
+  e.preventDefault();showCard(card,true);
+ });
+ back.addEventListener('click',function(e){e.preventDefault();history.back();});
+ window.addEventListener('popstate',showList);
+ if(location.hash==='#watch')showList();
+})();
+</script>
 </body>
 
  </html>
