@@ -119,11 +119,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   header .menu{padding-left:9px!important;padding-right:9px!important}
 }
 
-/* Hide the search form as requested */
-@media(max-width:760px){
-  #search-box{display:none!important}
-  header .menu{gap:8px!important}
-}
+/* Hide the search form on every screen size */
+#search-box,
+#form-search{display:none!important;visibility:hidden!important}
 </style>
 <style id="wp-emoji-styles-inline-css">
 
